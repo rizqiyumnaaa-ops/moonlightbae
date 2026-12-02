@@ -49,10 +49,10 @@ export function useLDRRoom(
 
   // Live partner video state (WebRTC P2P + automatic Realtime relay fallback)
   const [remoteStream, setRemoteStream] = useState<MediaStream | null>(null);
+  const [remoteVideoReady, setRemoteVideoReady] = useState(false);
   const [remotePreviewFrame, setRemotePreviewFrame] = useState<string | null>(null);
   const [partnerVideoMode, setPartnerVideoMode] = useState<PartnerVideoMode>('idle');
-  const [webrtcConnected, setWebrtcConnected] = useState(false);
-  const [relayFallbackEnabled, setRelayFallbackEnabled] = useState(false);
+  const [peerConfirmedWebrtc, setPeerConfirmedWebrtc] = useState(false);
 
   const channelRef = useRef<RealtimeChannel | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -132,7 +132,8 @@ export function useLDRRoom(
     }
     pendingIceRef.current = [];
     setRemoteStream(null);
-    setWebrtcConnected(false);
+    setRemoteVideoReady(false);
+    setPeerConfirmedWebrtc(false);
     setPartnerVideoMode('idle');
   }, []);
 
@@ -160,28 +161,21 @@ export function useLDRRoom(
         const incomingStream =
           ev.streams?.[0] ?? new MediaStream([ev.track]);
         setRemoteStream(incomingStream);
-        setPartnerVideoMode('webrtc');
       };
 
       const updateConnState = () => {
         const state = pc.connectionState;
         const iceState = pc.iceConnectionState;
         if (
-          state === 'connected' ||
-          iceState === 'connected' ||
-          iceState === 'completed'
-        ) {
-          setWebrtcConnected(true);
-          setRelayFallbackEnabled(false);
-          setPartnerVideoMode('webrtc');
-        } else if (
           state === 'failed' ||
           state === 'disconnected' ||
+          state === 'closed' ||
           iceState === 'failed' ||
           iceState === 'disconnected'
         ) {
-          setWebrtcConnected(false);
-          setRelayFallbackEnabled(true);
+          setRemoteVideoReady(false);
+          setPeerConfirmedWebrtc(false);
+          setPartnerVideoMode((prev) => (prev === 'relay' ? 'relay' : 'connecting'));
         }
       };
 
@@ -202,6 +196,12 @@ export function useLDRRoom(
     },
     [broadcastEvent]
   );
+
+  const confirmRemoteVideoPlaying = useCallback(() => {
+    setRemoteVideoReady(true);
+    setPartnerVideoMode('webrtc');
+    broadcastEvent({ type: 'webrtc_video_ack', senderRole: role });
+  }, [broadcastEvent, role]);
 
   const syncLocalTrackToPeer = useCallback(
     (pc: RTCPeerConnection, stream: MediaStream | null) => {
@@ -232,7 +232,7 @@ export function useLDRRoom(
         sdp: pc.localDescription?.toJSON() ?? offer,
       });
     } catch {
-      setRelayFallbackEnabled(true);
+      setPeerConfirmedWebrtc(false);
     }
   }, [broadcastEvent, ensurePeerConnection, syncLocalTrackToPeer]);
 
@@ -306,10 +306,13 @@ export function useLDRRoom(
     [captureAndUploadSlot]
   );
 
-  // Subscribe to Supabase Realtime (Postgres changes + Broadcast + Presence + WebRTC Signaling)
+  // Subscribe to Supabase Realtime only after Guest has entered a name & joined the room
   const roomId = room?.id;
+  const canActivateRealtime = Boolean(
+    roomId && configured && (role === 'host' || room?.guest_name)
+  );
   useEffect(() => {
-    if (!roomId || !configured) return;
+    if (!roomId || !canActivateRealtime) return;
     const supabase = getSupabaseClient();
     if (!supabase) return;
 
@@ -372,10 +375,7 @@ export function useLDRRoom(
           await initiateWebRTCOffer();
         } else if (msg.type === 'webrtc_offer' && role === 'guest' && msg.sdp) {
           const pc = ensurePeerConnection('guest');
-          if (!pc) {
-            setRelayFallbackEnabled(true);
-            return;
-          }
+          if (!pc) return;
           try {
             syncLocalTrackToPeer(pc, localStreamRef.current);
             await pc.setRemoteDescription(new RTCSessionDescription(msg.sdp));
@@ -391,7 +391,7 @@ export function useLDRRoom(
               sdp: pc.localDescription?.toJSON() ?? answer,
             });
           } catch {
-            setRelayFallbackEnabled(true);
+            setPeerConfirmedWebrtc(false);
           }
         } else if (msg.type === 'webrtc_answer' && role === 'host' && msg.sdp) {
           const pc = pcRef.current;
@@ -403,7 +403,7 @@ export function useLDRRoom(
             }
             pendingIceRef.current = [];
           } catch {
-            setRelayFallbackEnabled(true);
+            setPeerConfirmedWebrtc(false);
           }
         } else if (msg.type === 'webrtc_ice' && msg.candidate) {
           const pc = pcRef.current;
@@ -412,6 +412,8 @@ export function useLDRRoom(
           } else {
             pendingIceRef.current.push(msg.candidate);
           }
+        } else if (msg.type === 'webrtc_video_ack') {
+          setPeerConfirmedWebrtc(true);
         } else if (msg.type === 'live_frame' && msg.frameDataUrl) {
           setRemotePreviewFrame(msg.frameDataUrl);
           setPartnerVideoMode((prev) => (prev === 'webrtc' ? 'webrtc' : 'relay'));
@@ -425,7 +427,6 @@ export function useLDRRoom(
         if (!bothOnline) {
           closePeerConnection();
           setRemotePreviewFrame(null);
-          setRelayFallbackEnabled(false);
         }
       })
       .subscribe(async (status) => {
@@ -447,8 +448,8 @@ export function useLDRRoom(
     };
   }, [
     broadcastEvent,
+    canActivateRealtime,
     closePeerConnection,
-    configured,
     ensurePeerConnection,
     initiateWebRTCOffer,
     role,
@@ -458,10 +459,11 @@ export function useLDRRoom(
     syncRoomPhotos,
   ]);
 
-  // Initiate / renegotiate WebRTC when both peers are present or local camera changes
+  // Initiate / renegotiate WebRTC when both peers are online or local camera stream changes
   useEffect(() => {
-    if (!peerConnected || !roomId) return;
+    if (!peerConnected || !roomId || !canActivateRealtime) return;
 
+    setPeerConfirmedWebrtc(false);
     if (pcRef.current) {
       syncLocalTrackToPeer(pcRef.current, localStream);
     }
@@ -471,17 +473,9 @@ export function useLDRRoom(
     } else {
       broadcastEvent({ type: 'webrtc_ready', senderRole: 'guest' });
     }
-
-    // Fallback to Realtime frame relay if P2P ICE doesn't connect within 3.5s
-    const timer = window.setTimeout(() => {
-      if (!pcRef.current || pcRef.current.connectionState !== 'connected') {
-        setRelayFallbackEnabled(true);
-      }
-    }, 3500);
-
-    return () => window.clearTimeout(timer);
   }, [
     broadcastEvent,
+    canActivateRealtime,
     initiateWebRTCOffer,
     localStream,
     peerConnected,
@@ -490,9 +484,9 @@ export function useLDRRoom(
     syncLocalTrackToPeer,
   ]);
 
-  // Broadcast lightweight preview frames when WebRTC isn't connected (works even behind strict mobile CGNAT)
+  // Broadcast lightweight preview frames whenever peer hasn't confirmed live WebRTC video playback yet
   useEffect(() => {
-    if (!peerConnected || !localStream || webrtcConnected || !relayFallbackEnabled) {
+    if (!peerConnected || !canActivateRealtime || !localStream || peerConfirmedWebrtc) {
       return;
     }
 
@@ -529,15 +523,15 @@ export function useLDRRoom(
     };
 
     sendFrame();
-    const id = window.setInterval(sendFrame, 650);
+    const id = window.setInterval(sendFrame, 600);
     return () => window.clearInterval(id);
   }, [
     broadcastEvent,
+    canActivateRealtime,
     localStream,
+    peerConfirmedWebrtc,
     peerConnected,
-    relayFallbackEnabled,
     role,
-    webrtcConnected,
   ]);
 
   // Auto-lookup room when URL roomCode changes
@@ -717,11 +711,13 @@ export function useLDRRoom(
     error,
     peerConnected,
     remoteStream,
+    remoteVideoReady,
     remotePreviewFrame,
     partnerVideoMode,
     invitationUrl,
     videoRef,
     setError,
+    confirmRemoteVideoPlaying,
     handleCreateRoom,
     handleJoinRoom,
     toggleReady,

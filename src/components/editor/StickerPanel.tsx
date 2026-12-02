@@ -24,12 +24,14 @@ export const StickerPanel: React.FC = () => {
               key={stk.id}
               type="button"
               onClick={() => addSticker(stk.id)}
-              className="flex flex-col items-center gap-1 border-2 border-ink bg-cloud p-2 transition hover:-translate-y-0.5 hover:bg-butter"
+              className="flex min-w-0 flex-col items-center gap-1 border-2 border-ink bg-cloud p-2 transition hover:-translate-y-0.5 hover:bg-butter"
               title={`Add ${stk.name}`}
             >
               <img
                 src={stk.previewPath}
                 alt={stk.name}
+                decoding="async"
+                loading="lazy"
                 className="h-10 w-10 object-contain"
               />
               <span className="w-full truncate text-center font-mono text-[9px] font-bold text-ink">

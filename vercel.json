@@ -6,7 +6,7 @@
   "installCommand": "npm install",
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|favicon\\.ico|robots\\.txt|manifest\\.webmanifest).*)",
+      "source": "/((?!api/|assets/|sticker/|favicon\\.ico|robots\\.txt|manifest\\.webmanifest).*)",
       "destination": "/index.html"
     }
   ],

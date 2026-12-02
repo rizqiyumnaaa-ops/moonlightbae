@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   DEFAULT_ADJUSTMENTS,
   DEFAULT_CROP,
@@ -8,6 +8,7 @@ import { BACKDROP_LIST } from '../templates/backdrops';
 import { FILTER_LIST } from '../templates/filters';
 import { STICKERS } from '../templates/stickers';
 import { PAPER_TONES, TEMPLATE_LIST } from '../templates/templates';
+import { renderFilteredPhotoToCanvas } from '../utils/canvasFilters';
 import { validateImageFile } from '../utils/fileValidation';
 import { calculateCoverRect } from '../utils/imageProcessing';
 import { computeStripLayout, formatStampDate } from '../utils/stripRenderer';
@@ -123,5 +124,81 @@ describe('Y2K Photo Studio Core Logic', () => {
     expect(formatStampDate(sample, 'YYYY.MM.DD')).toBe('2026.12.02');
     expect(formatStampDate(sample, 'MM/DD/YY')).toBe('12/02/26');
     expect(formatStampDate(sample, 'DD MMM YYYY')).toBe('02 DEC 2026');
+  });
+
+  it('processes all 11 film filters in pixel mode and falls back safely if getImageData throws', () => {
+    const mockImg = {
+      naturalWidth: 100,
+      naturalHeight: 100,
+      width: 100,
+      height: 100,
+    } as unknown as HTMLImageElement;
+
+    const createFakeCtx = (throwOnGet = false) => {
+      const pixels = new Uint8ClampedArray([200, 90, 40, 255, 50, 180, 110, 255]);
+      return {
+        pixels,
+        ctx: {
+          fillStyle: '',
+          globalAlpha: 1,
+          globalCompositeOperation: 'source-over',
+          filter: 'none',
+          save: vi.fn(),
+          restore: vi.fn(),
+          translate: vi.fn(),
+          rotate: vi.fn(),
+          scale: vi.fn(),
+          clearRect: vi.fn(),
+          drawImage: vi.fn(),
+          fillRect: vi.fn(),
+          createRadialGradient: () => ({ addColorStop: vi.fn() }),
+          getImageData: () => {
+            if (throwOnGet) throw new DOMException('Tainted canvas', 'SecurityError');
+            return { data: new Uint8ClampedArray(pixels) };
+          },
+          putImageData: vi.fn((imgData: ImageData) => {
+            pixels.set(imgData.data);
+          }),
+        },
+      };
+    };
+
+    const origGetCtx = HTMLCanvasElement.prototype.getContext;
+    try {
+      for (const filter of FILTER_LIST) {
+        const fake = createFakeCtx(false);
+        HTMLCanvasElement.prototype.getContext = vi
+          .fn()
+          .mockReturnValue(fake.ctx as unknown as CanvasRenderingContext2D);
+
+        const out = renderFilteredPhotoToCanvas(
+          mockImg,
+          2,
+          1,
+          DEFAULT_CROP,
+          filter.id,
+          DEFAULT_ADJUSTMENTS
+        );
+        expect(out.width).toBe(2);
+
+        if (filter.id === 'bw') {
+          expect(Math.abs(fake.pixels[0] - fake.pixels[1])).toBeLessThanOrEqual(2);
+          expect(Math.abs(fake.pixels[1] - fake.pixels[2])).toBeLessThanOrEqual(2);
+        }
+      }
+
+      // Simulate CORS SecurityError in getImageData for filters with grain (bw, vintage, retro-film)
+      for (const id of ['warm', 'vintage', 'bw', 'retro-film'] as const) {
+        const fakeTainted = createFakeCtx(true);
+        HTMLCanvasElement.prototype.getContext = vi
+          .fn()
+          .mockReturnValue(fakeTainted.ctx as unknown as CanvasRenderingContext2D);
+        expect(() =>
+          renderFilteredPhotoToCanvas(mockImg, 2, 1, DEFAULT_CROP, id, DEFAULT_ADJUSTMENTS)
+        ).not.toThrow();
+      }
+    } finally {
+      HTMLCanvasElement.prototype.getContext = origGetCtx;
+    }
   });
 });

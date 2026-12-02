@@ -49,7 +49,7 @@ export const PhotoStripPreview: React.FC<PhotoStripPreviewProps> = ({
           includeBackdrop: false,
         });
         if (renderTokenRef.current !== token) return;
-        setPreviewSrc(canvas.toDataURL('image/png'));
+        setPreviewSrc(canvas.toDataURL('image/jpeg', 0.92));
       } catch {
         // Ignore transient render aborts
       } finally {

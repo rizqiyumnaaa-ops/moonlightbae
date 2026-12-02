@@ -52,6 +52,7 @@ export interface LDRBroadcastPayload {
     | 'webrtc_offer'
     | 'webrtc_answer'
     | 'webrtc_ice'
+    | 'webrtc_video_ack'
     | 'live_frame';
   senderRole: LDRRole;
   countdownTargetTs?: number;

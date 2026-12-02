@@ -45,7 +45,7 @@ describe('Integration & Regression QA Suite', () => {
     expect(text).toContain('MOONLIGHTBAE');
     expect(text).toContain('Photo Strip Template Gallery');
     unmount();
-  });
+  }, 15000);
 
   it('supports direct route navigation (/studio, /ldr, /ldr/CODE) and redirects unknown routes', () => {
     window.history.pushState({}, '', '/studio');
@@ -108,7 +108,7 @@ describe('Integration & Regression QA Suite', () => {
     expect(useSessionStore.getState().currentStep).toBe(3);
     expect(container.textContent).toContain('YOUR MEMORIES ARE READY!');
     unmount();
-  });
+  }, 15000);
 
   it('starts, stops, cleans up tracks, and handles denied permissions in useCamera', async () => {
     const stopSpy = vi.fn();

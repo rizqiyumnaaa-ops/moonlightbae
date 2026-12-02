@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AlertCircle, CheckCircle2, Info, X } from 'lucide-react';
 import { useSessionStore } from './useSessionStore';
@@ -11,9 +11,23 @@ import {
 
 export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const timersRef = useRef<Map<string, number>>(new Map());
 
   const dismiss = useCallback((id: string) => {
+    const timer = timersRef.current.get(id);
+    if (timer !== undefined) {
+      window.clearTimeout(timer);
+      timersRef.current.delete(id);
+    }
     setToasts((prev) => prev.filter((t) => t.id !== id));
+  }, []);
+
+  useEffect(() => {
+    const timers = timersRef.current;
+    return () => {
+      timers.forEach((timer) => window.clearTimeout(timer));
+      timers.clear();
+    };
   }, []);
 
   const showToast = useCallback(
@@ -21,9 +35,11 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
       setToasts((prev) => [...prev.slice(-3), { id, message, type }]);
       playNotificationSound(useSessionStore.getState().soundEnabled);
-      setTimeout(() => {
+      const timer = window.setTimeout(() => {
+        timersRef.current.delete(id);
         dismiss(id);
       }, 4200);
+      timersRef.current.set(id, timer);
     },
     [dismiss]
   );

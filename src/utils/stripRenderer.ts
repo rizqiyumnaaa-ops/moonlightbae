@@ -5,6 +5,18 @@ import type { PhotoboothSessionState, TemplateConfig } from '../types/photobooth
 import { renderFilteredPhotoToCanvas } from './canvasFilters';
 import { loadImage } from './imageProcessing';
 
+const stickerCache = new Map<string, HTMLImageElement>();
+
+async function loadCachedStickerImage(src: string): Promise<HTMLImageElement> {
+  const cached = stickerCache.get(src);
+  if (cached && cached.complete && cached.naturalWidth > 0) {
+    return cached;
+  }
+  const img = await loadImage(src);
+  stickerCache.set(src, img);
+  return img;
+}
+
 export interface StripLayoutMetrics {
   stripWidth: number;
   stripHeight: number;
@@ -413,7 +425,7 @@ export async function renderPhotoStripCanvas(
     ctx.rotate((item.rotation * Math.PI) / 180);
     if (stickerDef.imageUrl) {
       try {
-        const stickerImg = await loadImage(stickerDef.imageUrl);
+        const stickerImg = await loadCachedStickerImage(stickerDef.imageUrl);
         const maxDim = 96 * item.scale;
         const nw = Math.max(1, stickerImg.naturalWidth || maxDim);
         const nh = Math.max(1, stickerImg.naturalHeight || maxDim);

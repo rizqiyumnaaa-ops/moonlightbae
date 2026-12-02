@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   AlertCircle,
@@ -48,10 +48,12 @@ export const LDRRoom: React.FC = () => {
     error,
     peerConnected,
     remoteStream,
+    remoteVideoReady,
     remotePreviewFrame,
     partnerVideoMode,
     invitationUrl,
     videoRef,
+    confirmRemoteVideoPlaying,
     handleCreateRoom,
     handleJoinRoom,
     toggleReady,
@@ -71,9 +73,8 @@ export const LDRRoom: React.FC = () => {
   const [stripPreviewUrl, setStripPreviewUrl] = useState<string | null>(null);
   const [mobileTab, setMobileTab] = useState<MobileLDRTab>('booth');
 
-  // Bind WebRTC remoteStream to both main Partner Feed and mobile mini-preview video elements
-  useEffect(() => {
-    const attach = (el: HTMLVideoElement | null) => {
+  const bindRemoteVideoElement = useCallback(
+    (el: HTMLVideoElement | null) => {
       if (!el) return;
       if (el.srcObject !== remoteStream) {
         el.srcObject = remoteStream;
@@ -81,10 +82,15 @@ export const LDRRoom: React.FC = () => {
       if (remoteStream) {
         el.play().catch(() => undefined);
       }
-    };
-    attach(partnerVideoRef.current);
-    attach(partnerMiniVideoRef.current);
-  }, [remoteStream, mobileTab, peerConnected]);
+    },
+    [remoteStream]
+  );
+
+  // Bind WebRTC remoteStream to both main Partner Feed and mobile mini-preview video elements
+  useEffect(() => {
+    bindRemoteVideoElement(partnerVideoRef.current);
+    bindRemoteVideoElement(partnerMiniVideoRef.current);
+  }, [bindRemoteVideoElement, remoteStream, mobileTab, peerConnected, room?.guest_name]);
 
   useEffect(() => {
     if (mergedPhotos.length === 0 || !room) {
@@ -360,34 +366,50 @@ export const LDRRoom: React.FC = () => {
           ? 'CONNECTING'
           : 'OFFLINE';
 
+  const showingLiveWebrtc = Boolean(remoteStream && remoteVideoReady);
+
   const renderPartnerFeedContent = (videoRefToUse: React.RefObject<HTMLVideoElement | null>) => (
     <>
       <video
-        ref={videoRefToUse}
+        ref={(el) => {
+          videoRefToUse.current = el;
+          bindRemoteVideoElement(el);
+        }}
         autoPlay
         playsInline
         muted
-        className={`h-full w-full object-cover ${remoteStream ? 'block' : 'hidden'}`}
+        onLoadedData={(e) => {
+          if (e.currentTarget.videoWidth > 0) confirmRemoteVideoPlaying();
+        }}
+        onPlaying={(e) => {
+          if (e.currentTarget.videoWidth > 0) confirmRemoteVideoPlaying();
+        }}
+        className={
+          showingLiveWebrtc
+            ? 'relative z-10 h-full w-full object-cover'
+            : 'pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0'
+        }
       />
 
-      {!remoteStream && remotePreviewFrame && (
+      {!showingLiveWebrtc && remotePreviewFrame && (
         <img
           src={remotePreviewFrame}
           alt="Partner live camera preview"
-          className="h-full w-full object-cover"
+          className="relative z-10 h-full w-full object-cover"
         />
       )}
 
-      {!remoteStream && !remotePreviewFrame && latestPeerPhoto && (
+      {!showingLiveWebrtc && !remotePreviewFrame && latestPeerPhoto && (
         <img
           src={latestPeerPhoto.public_url}
+          crossOrigin="anonymous"
           alt="Partner latest captured frame"
-          className="h-full w-full object-cover"
+          className="relative z-10 h-full w-full object-cover"
         />
       )}
 
-      {!remoteStream && !remotePreviewFrame && !latestPeerPhoto && (
-        <div className="p-4 text-center text-cloud">
+      {!showingLiveWebrtc && !remotePreviewFrame && !latestPeerPhoto && (
+        <div className="relative z-10 p-4 text-center text-cloud">
           <PixelHeart className="mx-auto h-7 w-7" />
           <p className="mt-2 font-mono text-[11px] font-bold">
             {peerConnected
@@ -488,7 +510,13 @@ export const LDRRoom: React.FC = () => {
 
           {/* Two Participant Windows */}
           <div className="grid gap-4 md:grid-cols-2">
-            <div className={mobileTab === 'booth' ? 'min-w-0 block' : 'min-w-0 hidden lg:block'}>
+            <div
+              className={
+                mobileTab === 'booth'
+                  ? 'min-w-0 block'
+                  : 'pointer-events-none fixed left-0 top-0 -z-10 h-1 w-1 overflow-hidden opacity-0 lg:pointer-events-auto lg:static lg:z-auto lg:h-auto lg:w-auto lg:overflow-visible lg:opacity-100'
+              }
+            >
               <LDRCamera
                 videoRef={camera.videoRef}
                 permission={camera.permission}
@@ -514,7 +542,7 @@ export const LDRRoom: React.FC = () => {
                   <span className="inline-flex min-w-0 items-center gap-1.5 font-bold">
                     <span
                       className={`h-2.5 w-2.5 shrink-0 rounded-full border border-ink ${
-                        remoteStream || remotePreviewFrame
+                        showingLiveWebrtc || remotePreviewFrame
                           ? 'animate-blink-rec bg-cherry'
                           : peerConnected
                             ? 'bg-aquapixel'
