@@ -32,7 +32,7 @@ export const Modal: React.FC<ModalProps> = ({
   return (
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -48,9 +48,9 @@ export const Modal: React.FC<ModalProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label={title}
-            className={`retro-window relative z-10 max-h-[90vh] w-full ${maxWidthClass} overflow-hidden shadow-hard-lg`}
+            className={`retro-window relative z-10 max-h-[92vh] w-full ${maxWidthClass} overflow-hidden shadow-hard-lg`}
           >
-            <div className="flex items-center justify-between border-b-2 border-ink bg-cotton px-4 py-2.5">
+            <div className="flex items-center justify-between gap-2 border-b-2 border-ink bg-cotton px-3 py-2 sm:px-4 sm:py-2.5">
               <div className="flex items-center gap-2 min-w-0">
                 <PixelStar className="h-4 w-4 shrink-0" />
                 <div className="min-w-0">
@@ -73,7 +73,7 @@ export const Modal: React.FC<ModalProps> = ({
                 <X className="h-3.5 w-3.5 stroke-[2.5]" />
               </button>
             </div>
-            <div className="max-h-[calc(90vh-64px)] overflow-y-auto bg-cloud p-5">
+            <div className="max-h-[calc(92vh-60px)] overflow-y-auto bg-cloud p-3.5 sm:p-5">
               {children}
             </div>
           </motion.div>

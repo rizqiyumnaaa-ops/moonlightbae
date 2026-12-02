@@ -22,6 +22,7 @@ export function useCamera() {
   const setFlashEnabled = useSessionStore((s) => s.setFlashEnabled);
 
   const [permission, setPermission] = useState<CameraPermissionState>('idle');
+  const [stream, setStream] = useState<MediaStream | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [devices, setDevices] = useState<CameraDeviceInfo[]>([]);
   const [torchSupported, setTorchSupported] = useState(false);
@@ -34,7 +35,10 @@ export function useCamera() {
     if (videoRef.current) {
       videoRef.current.srcObject = null;
     }
-    setTorchSupported(false);
+    if (mountedRef.current) {
+      setStream(null);
+      setTorchSupported(false);
+    }
   }, []);
 
   const stopCamera = useCallback(() => {
@@ -106,6 +110,7 @@ export function useCamera() {
         }
 
         streamRef.current = stream;
+        setStream(stream);
 
         if (videoRef.current) {
           videoRef.current.srcObject = stream;
@@ -200,6 +205,7 @@ export function useCamera() {
 
   return {
     videoRef,
+    stream,
     permission,
     errorMessage,
     devices,

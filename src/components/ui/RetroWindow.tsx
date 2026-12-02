@@ -156,7 +156,7 @@ export const RetroWindow: React.FC<RetroWindowProps> = ({
 
       {/* Window Content Body */}
       {!minimized && (
-        <div className={`flex-1 bg-cloud ${bodyClassName}`}>{children}</div>
+        <div className={`min-w-0 flex-1 bg-cloud ${bodyClassName}`}>{children}</div>
       )}
 
       {/* Optional Classic Status Bar */}

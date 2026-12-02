@@ -122,17 +122,17 @@ export const PhotoboothStudio: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-7">
+    <div className="mx-auto max-w-7xl px-3 py-4 sm:px-6 sm:py-7">
       {/* Main Studio Window Navigation Bar */}
       <RetroWindow
         title="MOONLIGHTBAE // PHOTO STUDIO"
         titleBarColor="lavender"
-        className="mb-5"
-        bodyClassName="p-3.5 space-y-3"
+        className="mb-4 sm:mb-5"
+        bodyClassName="p-2.5 sm:p-3.5 space-y-2.5 sm:space-y-3"
       >
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-2.5 sm:gap-3 lg:flex-row lg:items-center lg:justify-between">
           {/* Step Tabs */}
-          <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center">
+          <div className="grid grid-cols-3 gap-1.5 sm:flex sm:items-center sm:gap-2">
             {STEPS.map((item) => {
               const Icon = item.icon;
               const isCurrent = currentStep === item.step;
@@ -144,7 +144,7 @@ export const PhotoboothStudio: React.FC = () => {
                   type="button"
                   disabled={!canJump}
                   onClick={() => canJump && setStep(item.step)}
-                  className={`retro-btn flex items-center justify-center gap-2 px-3 py-2 text-[11px] uppercase sm:justify-start ${
+                  className={`retro-btn flex min-w-0 items-center justify-center gap-1 px-1.5 py-2 text-[10px] uppercase sm:justify-start sm:gap-2 sm:px-3 sm:text-[11px] ${
                     isCurrent
                       ? 'bg-digitalblue text-cloud'
                       : isCompleted
@@ -152,7 +152,7 @@ export const PhotoboothStudio: React.FC = () => {
                         : 'bg-cloud text-ink'
                   }`}
                 >
-                  <span className="border border-ink bg-butter px-1.5 font-vt text-sm font-bold leading-none text-ink">
+                  <span className="shrink-0 border border-ink bg-butter px-1 font-vt text-xs font-bold leading-none text-ink sm:px-1.5 sm:text-sm">
                     {isCompleted ? <Check className="h-3.5 w-3.5" /> : item.code}
                   </span>
                   <Icon className="hidden h-3.5 w-3.5 sm:block" />
@@ -164,8 +164,8 @@ export const PhotoboothStudio: React.FC = () => {
           </div>
 
           {/* Shot Counter + Back / Next */}
-          <div className="flex items-center justify-between gap-2.5 sm:justify-end">
-            <span className="border-2 border-ink bg-butter px-2.5 py-1 font-vt text-base font-bold text-ink">
+          <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-end">
+            <span className="border-2 border-ink bg-butter px-2 py-0.5 font-vt text-sm font-bold text-ink sm:px-2.5 sm:py-1 sm:text-base">
               PHOTOS: {filledCount}/{shotCount}
             </span>
 
@@ -174,7 +174,7 @@ export const PhotoboothStudio: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleGoBack}
-                  className="retro-btn retro-btn-white inline-flex items-center gap-1 px-3.5 py-1.5 text-xs uppercase"
+                  className="retro-btn retro-btn-white inline-flex items-center gap-1 px-3 py-1.5 text-[11px] uppercase sm:px-3.5 sm:text-xs"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   <span>Back</span>
@@ -185,7 +185,7 @@ export const PhotoboothStudio: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleGoNext}
-                  className="retro-btn retro-btn-primary inline-flex items-center gap-1 px-4 py-1.5 text-xs uppercase"
+                  className="retro-btn retro-btn-primary inline-flex items-center gap-1 px-3.5 py-1.5 text-[11px] uppercase sm:px-4 sm:text-xs"
                 >
                   <span>Next</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -209,9 +209,9 @@ export const PhotoboothStudio: React.FC = () => {
         transition={{ duration: 0.18 }}
       >
         {currentStep === 1 && (
-          <div className="grid items-start gap-5 lg:grid-cols-12">
+          <div className="grid items-start gap-4 sm:gap-5 lg:grid-cols-12">
             {/* Left: Main Camera Window + Controls Window */}
-            <div className="space-y-4 lg:col-span-7">
+            <div className="min-w-0 space-y-4 lg:col-span-7">
               <CameraPreview
                 videoRef={videoRef}
                 permission={permission}
@@ -264,14 +264,14 @@ export const PhotoboothStudio: React.FC = () => {
             </div>
 
             {/* Right: Photo Slot Gallery Window + Upload Window */}
-            <div className="space-y-4 lg:col-span-5">
+            <div className="min-w-0 space-y-4 lg:col-span-5">
               <RetroWindow
                 title={`Photo Slots (${shotCount} Shots)`}
                 titleBarColor="yellow"
                 statusBarText="CLICK A MINI FRAME TO TARGET SLOT"
-                bodyClassName="p-3.5"
+                bodyClassName="p-2.5 sm:p-3.5"
               >
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-2 sm:gap-3">
                   {Array.from({ length: shotCount }, (_, idx) => (
                     <PhotoSlot
                       key={idx}

@@ -53,7 +53,7 @@ export const PhotoSlot: React.FC<PhotoSlotProps> = ({
     <>
       <div
         onClick={onSelectSlot}
-        className={`cursor-pointer border-2 border-ink p-2 transition ${
+        className={`min-w-0 cursor-pointer border-2 border-ink p-1.5 transition sm:p-2 ${
           isActive
             ? 'bg-butter/75 shadow-hard'
             : 'bg-cloud hover:bg-babypink shadow-hard-sm'
@@ -103,16 +103,16 @@ export const PhotoSlot: React.FC<PhotoSlotProps> = ({
 
         {/* Action Buttons */}
         <div
-          className="mt-2 flex flex-wrap items-center justify-between gap-1"
+          className="mt-2"
           onClick={(e) => e.stopPropagation()}
         >
           {photo ? (
-            <>
+            <div className="grid grid-cols-5 gap-1">
               <button
                 type="button"
                 onClick={() => setPreviewOpen(true)}
                 title="Preview photo"
-                className="border border-ink bg-cloud p-1 text-ink hover:bg-skyblue"
+                className="flex items-center justify-center border border-ink bg-cloud py-1 text-ink hover:bg-skyblue"
               >
                 <Eye className="h-3.5 w-3.5" />
               </button>
@@ -120,7 +120,7 @@ export const PhotoSlot: React.FC<PhotoSlotProps> = ({
                 type="button"
                 onClick={onOpenCrop}
                 title="Crop, zoom & position"
-                className="border border-ink bg-cloud p-1 text-ink hover:bg-butter"
+                className="flex items-center justify-center border border-ink bg-cloud py-1 text-ink hover:bg-butter"
               >
                 <Crop className="h-3.5 w-3.5" />
               </button>
@@ -129,7 +129,7 @@ export const PhotoSlot: React.FC<PhotoSlotProps> = ({
                 onClick={onRetake}
                 disabled={!canUseCamera}
                 title="Retake with camera"
-                className="border border-ink bg-cloud p-1 text-ink hover:bg-cotton disabled:opacity-40"
+                className="flex items-center justify-center border border-ink bg-cloud py-1 text-ink hover:bg-cotton disabled:opacity-40"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
               </button>
@@ -137,7 +137,7 @@ export const PhotoSlot: React.FC<PhotoSlotProps> = ({
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 title="Replace photo"
-                className="border border-ink bg-cloud p-1 text-ink hover:bg-lavender"
+                className="flex items-center justify-center border border-ink bg-cloud py-1 text-ink hover:bg-lavender"
               >
                 <Replace className="h-3.5 w-3.5" />
               </button>
@@ -145,11 +145,11 @@ export const PhotoSlot: React.FC<PhotoSlotProps> = ({
                 type="button"
                 onClick={onRemove}
                 title="Remove photo"
-                className="border border-ink bg-cherry p-1 text-cloud hover:brightness-110"
+                className="flex items-center justify-center border border-ink bg-cherry py-1 text-cloud hover:brightness-110"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>
-            </>
+            </div>
           ) : (
             <button
               type="button"

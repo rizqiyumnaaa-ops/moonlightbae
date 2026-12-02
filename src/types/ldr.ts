@@ -47,7 +47,12 @@ export interface LDRBroadcastPayload {
     | 'session_completed'
     | 'settings_updated'
     | 'guest_joined'
-    | 'ready_changed';
+    | 'ready_changed'
+    | 'webrtc_ready'
+    | 'webrtc_offer'
+    | 'webrtc_answer'
+    | 'webrtc_ice'
+    | 'live_frame';
   senderRole: LDRRole;
   countdownTargetTs?: number;
   slotIndex?: number;
@@ -55,5 +60,8 @@ export interface LDRBroadcastPayload {
   templateId?: TemplateId;
   filterId?: FilterId;
   paperTone?: PaperToneId;
+  sdp?: RTCSessionDescriptionInit;
+  candidate?: RTCIceCandidateInit;
+  frameDataUrl?: string;
   timestamp: number;
 }

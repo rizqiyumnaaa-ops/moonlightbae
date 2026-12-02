@@ -212,7 +212,7 @@ export const PhotoStripPreview: React.FC<PhotoStripPreviewProps> = ({
         {/* Contrast Album / Backdrop Stage */}
         <div
           style={!useContrastStage && showBackdropStage ? backdropStyle : undefined}
-          className={`relative flex min-h-[420px] flex-1 items-start justify-center overflow-auto border-2 border-ink p-5 sm:p-7 ${
+          className={`relative flex min-h-[260px] flex-1 items-start justify-center overflow-auto border-2 border-ink p-3 sm:min-h-[380px] sm:p-5 lg:min-h-[420px] lg:p-7 ${
             useContrastStage || !showBackdropStage ? 'y2k-bg-album-contrast' : ''
           }`}
         >

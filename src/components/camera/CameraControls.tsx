@@ -83,18 +83,18 @@ export const CameraControls: React.FC<CameraControlsProps> = ({
     <RetroWindow
       title="Camera Controls"
       titleBarColor="blue"
-      bodyClassName="p-3.5 space-y-3.5"
+      bodyClassName="p-2.5 sm:p-3.5 space-y-3 sm:space-y-3.5"
     >
       {/* Top Row: Shot Count + Power + Hardware Toggles */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <div className="flex items-center gap-1 border-2 border-ink bg-babypink p-1">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex w-full items-center gap-1 border-2 border-ink bg-babypink p-1 sm:w-auto">
           {([3, 4] as ShotCount[]).map((count) => (
             <button
               key={count}
               type="button"
               disabled={isCapturing}
               onClick={() => onChangeShotCount(count)}
-              className={`px-3 py-1 font-mono text-xs font-bold transition ${
+              className={`flex-1 px-3 py-1 font-mono text-xs font-bold transition sm:flex-initial ${
                 shotCount === count
                   ? 'border border-ink bg-digitalblue text-cloud'
                   : 'text-ink hover:bg-cotton'
@@ -208,12 +208,12 @@ export const CameraControls: React.FC<CameraControlsProps> = ({
       )}
 
       {/* Main Capture & Upload Toolbar */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
         {isCapturing ? (
           <button
             type="button"
             onClick={onCancelCapture}
-            className="retro-btn retro-btn-red inline-flex flex-1 items-center justify-center gap-2 px-4 py-2.5 text-xs uppercase"
+            className="retro-btn retro-btn-red col-span-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs uppercase sm:flex-1"
           >
             <Square className="h-4 w-4 fill-current" />
             <span>{isAutoSequence ? 'Stop Auto Sequence' : 'Cancel 3s Timer'}</span>
@@ -224,9 +224,9 @@ export const CameraControls: React.FC<CameraControlsProps> = ({
               type="button"
               onClick={onCaptureSingle}
               disabled={!canShoot}
-              className="retro-btn retro-btn-primary inline-flex flex-1 items-center justify-center gap-2 px-4 py-2.5 text-xs uppercase"
+              className="retro-btn retro-btn-primary col-span-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs uppercase sm:flex-1"
             >
-              <Camera className="h-4 w-4" />
+              <Camera className="h-4 w-4 shrink-0" />
               <span>Capture Slot 0{activeSlotIndex + 1} (3s)</span>
             </button>
 
@@ -234,10 +234,10 @@ export const CameraControls: React.FC<CameraControlsProps> = ({
               type="button"
               onClick={onCaptureAutoSequence}
               disabled={!canShoot}
-              className="retro-btn retro-btn-blue inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs uppercase"
+              className="retro-btn retro-btn-blue inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-[11px] uppercase sm:px-4 sm:text-xs"
             >
-              <Sparkles className="h-4 w-4" />
-              <span>Auto Shoot All</span>
+              <Sparkles className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+              <span>Auto Shoot</span>
             </button>
           </>
         )}
@@ -245,9 +245,9 @@ export const CameraControls: React.FC<CameraControlsProps> = ({
         <button
           type="button"
           onClick={onFocusUpload}
-          className="retro-btn retro-btn-lavender inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs uppercase"
+          className="retro-btn retro-btn-lavender inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-[11px] uppercase sm:px-3.5 sm:text-xs"
         >
-          <Upload className="h-3.5 w-3.5" />
+          <Upload className="h-3.5 w-3.5 shrink-0" />
           <span>Upload</span>
         </button>
 
@@ -256,9 +256,9 @@ export const CameraControls: React.FC<CameraControlsProps> = ({
             type="button"
             onClick={onRetakeActive}
             disabled={!canShoot}
-            className="retro-btn retro-btn-yellow inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs uppercase"
+            className="retro-btn retro-btn-yellow inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-[11px] uppercase sm:px-3.5 sm:text-xs"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw className="h-3.5 w-3.5 shrink-0" />
             <span>Retake 0{activeSlotIndex + 1}</span>
           </button>
         )}
@@ -267,9 +267,9 @@ export const CameraControls: React.FC<CameraControlsProps> = ({
           <button
             type="button"
             onClick={onClearAll}
-            className="retro-btn retro-btn-red inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs uppercase"
+            className="retro-btn retro-btn-red inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-[11px] uppercase sm:px-3.5 sm:text-xs"
           >
-            <Trash2 className="h-3.5 w-3.5" />
+            <Trash2 className="h-3.5 w-3.5 shrink-0" />
             <span>Clear All</span>
           </button>
         )}

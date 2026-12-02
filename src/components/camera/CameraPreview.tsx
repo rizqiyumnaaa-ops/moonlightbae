@@ -68,11 +68,11 @@ export const CameraPreview: React.FC<CameraPreviewProps> = ({
         titleBarColor="pink"
         statusBarText={`CAMERA: ${permission.toUpperCase()} • ACTIVE SLOT: 0${activeSlotIndex + 1}/0${shotCount}`}
         statusRightText={`CAPTURED: ${filledCount}/${shotCount}`}
-        bodyClassName="p-3"
+        bodyClassName="p-2.5 sm:p-3"
       >
         {/* Top Digicam Telemetry Bar */}
-        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 border-2 border-ink bg-babypink px-3 py-1.5 font-vt text-base text-ink">
-          <div className="flex items-center gap-2">
+        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-1.5 border-2 border-ink bg-babypink px-2.5 py-1.5 font-vt text-sm text-ink sm:gap-2 sm:px-3 sm:text-base">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <span
               className={`h-2.5 w-2.5 rounded-full border border-ink ${
                 permission === 'granted'
@@ -83,22 +83,22 @@ export const CameraPreview: React.FC<CameraPreviewProps> = ({
             <span className="font-bold">
               {permission === 'granted' ? 'REC ● LIVE' : 'STANDBY'}
             </span>
-            <span className="border-l border-ink/40 pl-2 text-digitalblue">
+            <span className="border-l border-ink/40 pl-1.5 text-digitalblue sm:pl-2">
               {timestamp}
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="border border-ink bg-cloud px-1.5 text-sm">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <span className="border border-ink bg-cloud px-1.5 text-xs sm:text-sm">
               FLASH: {flashEnabled ? 'ON' : 'OFF'}
             </span>
-            <span className="border border-ink bg-cloud px-1.5 text-sm">
+            <span className="border border-ink bg-cloud px-1.5 text-xs sm:text-sm">
               MIRROR: {mirrored ? 'ON' : 'OFF'}
             </span>
             <button
               type="button"
               onClick={() => setShowPosesModal(true)}
-              className="retro-btn retro-btn-yellow inline-flex items-center gap-1 px-2.5 py-0.5 text-[10px] uppercase"
+              className="retro-btn retro-btn-yellow inline-flex items-center gap-1 px-2 py-0.5 text-[10px] uppercase sm:px-2.5"
             >
               <Sparkles className="h-3 w-3" />
               <span>Demo Poses</span>
@@ -107,7 +107,11 @@ export const CameraPreview: React.FC<CameraPreviewProps> = ({
         </div>
 
         {/* Retro Camera Viewport */}
-        <div className="relative aspect-[4/3] w-full overflow-hidden border-2 border-ink bg-ink">
+        <div
+          className={`relative w-full overflow-hidden border-2 border-ink ${
+            permission === 'granted' ? 'aspect-[4/3] bg-ink' : 'min-h-[250px] bg-babypink'
+          }`}
+        >
           <video
             ref={videoRef}
             autoPlay
@@ -115,7 +119,7 @@ export const CameraPreview: React.FC<CameraPreviewProps> = ({
             muted
             className={`h-full w-full object-cover transition-transform duration-200 ${
               mirrored ? '-scale-x-100' : ''
-            } ${permission === 'granted' ? 'opacity-100' : 'opacity-0'}`}
+            } ${permission === 'granted' ? 'block' : 'hidden'}`}
           />
 
           {/* Digicam Viewfinder Overlay */}
@@ -154,7 +158,7 @@ export const CameraPreview: React.FC<CameraPreviewProps> = ({
 
           {/* Permission / Fallback Screen */}
           {permission !== 'granted' && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-babypink p-5 text-center text-ink">
+            <div className="flex min-h-[250px] flex-col items-center justify-center bg-babypink p-4 text-center text-ink sm:p-6">
               <div className="flex h-14 w-14 items-center justify-center border-2 border-ink bg-butter shadow-hard-sm">
                 {permission === 'denied' || permission === 'unavailable' ? (
                   <AlertTriangle className="h-7 w-7 text-cherry" />
@@ -181,19 +185,19 @@ export const CameraPreview: React.FC<CameraPreviewProps> = ({
                 <span>LOCAL CANVAS ONLY • ZERO SERVER UPLOAD</span>
               </div>
 
-              <div className="mt-4 flex flex-wrap justify-center gap-2.5">
+              <div className="mt-4 flex w-full max-w-xs flex-col gap-2 sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center sm:gap-2.5">
                 <button
                   type="button"
                   onClick={onRequestCamera}
                   disabled={permission === 'requesting'}
-                  className="retro-btn retro-btn-primary px-5 py-2 text-xs uppercase"
+                  className="retro-btn retro-btn-primary w-full px-5 py-2.5 text-xs uppercase sm:w-auto sm:py-2"
                 >
                   {permission === 'requesting' ? 'Requesting...' : 'Start Camera'}
                 </button>
                 <button
                   type="button"
                   onClick={onFocusUpload}
-                  className="retro-btn retro-btn-blue inline-flex items-center gap-1.5 px-4 py-2 text-xs uppercase"
+                  className="retro-btn retro-btn-blue inline-flex w-full items-center justify-center gap-1.5 px-4 py-2.5 text-xs uppercase sm:w-auto sm:py-2"
                 >
                   <Upload className="h-3.5 w-3.5" />
                   <span>Upload Instead</span>

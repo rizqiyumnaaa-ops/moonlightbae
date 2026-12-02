@@ -86,13 +86,13 @@ export const FeatureSection: React.FC = () => {
   return (
     <>
       {/* 5 Browser-Window Feature Cards */}
-      <section id="features" className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <section id="features" className="mx-auto max-w-7xl px-3 py-10 sm:px-6 sm:py-14">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
           <div>
             <span className="border-2 border-ink bg-lavender px-2.5 py-0.5 font-vt text-base font-bold uppercase text-ink">
               STUDIO FEATURES
             </span>
-            <h2 className="mt-2 font-pixelify text-3xl font-bold text-ink sm:text-4xl">
+            <h2 className="mt-2 font-pixelify text-2xl font-bold text-ink sm:text-4xl">
               Everything Inside Moonlightbae
             </h2>
           </div>
@@ -159,19 +159,20 @@ export const FeatureSection: React.FC = () => {
       {/* Template Showcase — Photo Gallery Window */}
       <section
         id="templates"
-        className="border-y-2 border-ink y2k-bg-pink-dots py-14"
+        className="border-y-2 border-ink y2k-bg-pink-dots py-10 sm:py-14"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="mx-auto max-w-7xl px-3 sm:px-6">
           <RetroWindow
             title="Photo Strip Template Gallery"
             icon={<FolderIcon className="h-4 w-4" />}
             titleBarColor="blue"
             statusBarText={`8 TEMPLATES • DEFAULT: 600×1800 (4 SHOTS) / 600×1500 (3 SHOTS)`}
             statusRightText="CLICK TO USE"
+            bodyClassName="p-3 sm:p-4"
           >
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink pb-3">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink pb-3 sm:mb-5">
               <div>
-                <h2 className="font-pixelify text-2xl font-bold text-ink sm:text-3xl">
+                <h2 className="font-pixelify text-xl font-bold text-ink sm:text-3xl">
                   Photo Strip Template Gallery
                 </h2>
                 <p className="font-mono text-xs text-digitalblue">
@@ -180,14 +181,14 @@ export const FeatureSection: React.FC = () => {
               </div>
               <Link
                 to="/studio"
-                className="retro-btn retro-btn-yellow inline-flex items-center gap-1.5 px-4 py-2 text-xs uppercase"
+                className="retro-btn retro-btn-yellow inline-flex items-center gap-1.5 px-3.5 py-2 text-xs uppercase sm:px-4"
               >
                 <FolderOpen className="h-3.5 w-3.5" />
                 <span>Open All in Studio</span>
               </Link>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
               {TEMPLATE_LIST.map((tpl) => {
                 const tone = PAPER_TONES[tpl.defaultPaperTone];
                 return (
@@ -198,44 +199,44 @@ export const FeatureSection: React.FC = () => {
                       setTemplate(tpl.id);
                       navigate('/studio');
                     }}
-                    className="retro-window-sm group flex flex-col justify-between p-3 text-left transition hover:-translate-y-1 hover:shadow-hard"
+                    className="retro-window-sm group flex min-w-0 flex-col justify-between p-2.5 text-left transition hover:-translate-y-1 hover:shadow-hard sm:p-3"
                   >
                     <div>
-                      <div className="flex items-center justify-between border-b border-ink pb-1.5">
-                        <span className="font-vt text-sm font-bold uppercase text-digitalblue">
+                      <div className="flex flex-wrap items-center justify-between gap-1 border-b border-ink pb-1.5">
+                        <span className="truncate font-vt text-xs font-bold uppercase text-digitalblue sm:text-sm">
                           {tpl.name}
                         </span>
-                        <span className="border border-ink bg-butter px-1.5 font-mono text-[9px] font-bold">
+                        <span className="shrink-0 border border-ink bg-butter px-1 font-mono text-[8px] font-bold sm:px-1.5 sm:text-[9px]">
                           {tpl.badge}
                         </span>
                       </div>
 
                       {/* Mini Thumbnail Strip Preview */}
-                      <div className="my-3 flex justify-center border border-ink bg-ink/10 p-3">
+                      <div className="my-2.5 flex justify-center border border-ink bg-ink/10 p-2 sm:my-3 sm:p-3">
                         <div
-                          className="w-16 border-2 border-ink p-1.5 shadow-hard-sm"
+                          className="w-14 border-2 border-ink p-1 shadow-hard-sm sm:w-16 sm:p-1.5"
                           style={{ backgroundColor: tone.bg }}
                         >
                           <div className="space-y-1">
                             {[0, 1, 2].map((n) => (
                               <div
                                 key={n}
-                                className="h-4 border border-ink bg-skyblue/60"
+                                className="h-3.5 border border-ink bg-skyblue/60 sm:h-4"
                               />
                             ))}
                           </div>
                         </div>
                       </div>
 
-                      <h3 className="font-pixelify text-base font-bold text-ink group-hover:text-digitalblue">
+                      <h3 className="truncate font-pixelify text-sm font-bold text-ink group-hover:text-digitalblue sm:text-base">
                         {tpl.name}
                       </h3>
-                      <p className="mt-1 text-[11px] leading-snug text-ink/80">
+                      <p className="mt-1 line-clamp-2 text-[10px] leading-snug text-ink/80 sm:text-[11px]">
                         {tpl.subtitle}
                       </p>
                     </div>
 
-                    <div className="mt-3 flex items-center justify-between border-t border-ink/30 pt-2 font-mono text-[10px] font-bold">
+                    <div className="mt-2.5 flex items-center justify-between border-t border-ink/30 pt-2 font-mono text-[9px] font-bold sm:mt-3 sm:text-[10px]">
                       <span>{tpl.dimensions[4].width}×{tpl.dimensions[4].height}</span>
                       <span className="text-cherry">OPEN →</span>
                     </div>
@@ -265,12 +266,12 @@ export const FeatureSection: React.FC = () => {
       </section>
 
       {/* How It Works — 3 Retro Steps */}
-      <section id="how-it-works" className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <div className="mb-8 text-center">
+      <section id="how-it-works" className="mx-auto max-w-7xl px-3 py-10 sm:px-6 sm:py-14">
+        <div className="mb-6 text-center sm:mb-8">
           <span className="border-2 border-ink bg-cotton px-3 py-0.5 font-vt text-base font-bold uppercase text-ink">
             HOW IT WORKS
           </span>
-          <h2 className="mt-2 font-pixelify text-3xl font-bold text-ink sm:text-4xl">
+          <h2 className="mt-2 font-pixelify text-2xl font-bold text-ink sm:text-4xl">
             How To Use Moonlightbae
           </h2>
         </div>

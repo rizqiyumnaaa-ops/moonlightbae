@@ -95,17 +95,17 @@ export const ExportPanel: React.FC<ExportPanelProps> = ({ onStartNewSession }) =
 
   return (
     <>
-      <div className="grid items-start gap-6 lg:grid-cols-12">
+      <div className="grid items-start gap-5 sm:gap-6 lg:grid-cols-12">
         {/* Left Final Photo Strip Viewer */}
-        <div className="lg:col-span-6">
+        <div className="min-w-0 lg:col-span-6">
           <PhotoStripPreview
             onOpenFullPreview={handleOpenFullPreview}
-            maxHeightClass="max-h-[680px]"
+            maxHeightClass="max-h-[340px] sm:max-h-[520px] lg:max-h-[680px]"
           />
         </div>
 
         {/* Right File Saving Dialog Stack */}
-        <div className="space-y-4 lg:col-span-6">
+        <div className="min-w-0 space-y-4 lg:col-span-6">
           <RetroWindow
             title="Save Your Creation"
             icon={<FloppyIcon className="h-4 w-4" />}
@@ -114,18 +114,18 @@ export const ExportPanel: React.FC<ExportPanelProps> = ({ onStartNewSession }) =
             statusRightText={`${Math.round(
               baseDim.width * session.exportSettings.pngScale
             )}×${Math.round(baseDim.height * session.exportSettings.pngScale)} PX`}
-            bodyClassName="p-4 space-y-4"
+            bodyClassName="p-3 sm:p-4 space-y-4"
           >
             <div className="flex items-start justify-between gap-3 border-b-2 border-ink pb-3">
-              <div>
-                <h2 className="font-pixelify text-2xl font-bold text-ink">
+              <div className="min-w-0">
+                <h2 className="font-pixelify text-xl font-bold text-ink sm:text-2xl">
                   YOUR MEMORIES ARE READY!
                 </h2>
                 <p className="font-mono text-xs text-digitalblue">
                   Choose PNG, GIF, Video, or save raw camera frames to device
                 </p>
               </div>
-              <PixelStar className="h-7 w-7 shrink-0" fill="#F3D477" />
+              <PixelStar className="h-6 w-6 shrink-0 sm:h-7 sm:w-7" fill="#F3D477" />
             </div>
 
             {/* Resolution & Backdrop Options */}
@@ -174,12 +174,12 @@ export const ExportPanel: React.FC<ExportPanelProps> = ({ onStartNewSession }) =
             )}
 
             {/* Main Save Buttons */}
-            <div className="flex flex-wrap gap-2.5">
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-2.5">
               <button
                 type="button"
                 disabled={!hasPhotos || activeTask !== 'idle'}
                 onClick={handleDownloadPng}
-                className="retro-btn retro-btn-primary inline-flex flex-1 items-center justify-center gap-2 px-4 py-2.5 text-xs uppercase"
+                className="retro-btn retro-btn-primary col-span-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs uppercase sm:flex-1"
               >
                 {activeTask === 'png' ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -193,9 +193,9 @@ export const ExportPanel: React.FC<ExportPanelProps> = ({ onStartNewSession }) =
                 type="button"
                 disabled={!hasPhotos || activeTask !== 'idle'}
                 onClick={handleShare}
-                className="retro-btn retro-btn-blue inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs uppercase"
+                className="retro-btn retro-btn-blue inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs uppercase sm:px-4"
               >
-                <Share2 className="h-4 w-4" />
+                <Share2 className="h-4 w-4 shrink-0" />
                 <span>Share</span>
               </button>
 
@@ -203,9 +203,9 @@ export const ExportPanel: React.FC<ExportPanelProps> = ({ onStartNewSession }) =
                 type="button"
                 disabled={!hasPhotos}
                 onClick={handleOpenFullPreview}
-                className="retro-btn retro-btn-yellow inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs uppercase"
+                className="retro-btn retro-btn-yellow inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs uppercase sm:px-4"
               >
-                <Maximize2 className="h-4 w-4" />
+                <Maximize2 className="h-4 w-4 shrink-0" />
                 <span>Full Preview</span>
               </button>
             </div>
@@ -251,7 +251,7 @@ export const ExportPanel: React.FC<ExportPanelProps> = ({ onStartNewSession }) =
             </div>
 
             {hasPhotos && (
-              <div className="grid grid-cols-4 gap-2">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {activePhotos.map(({ photo, idx }) => (
                   <button
                     key={photo.id}
@@ -265,7 +265,10 @@ export const ExportPanel: React.FC<ExportPanelProps> = ({ onStartNewSession }) =
                       alt={`Original ${idx + 1}`}
                       className="aspect-square w-full object-cover"
                     />
-                    <span className="absolute inset-0 flex items-center justify-center bg-ink/70 font-vt text-base text-butter opacity-0 transition group-hover:opacity-100">
+                    <span className="absolute bottom-1 right-1 border border-ink bg-ink/85 px-1.5 py-0.5 font-vt text-xs text-butter sm:hidden">
+                      ↓ 0{idx + 1}
+                    </span>
+                    <span className="absolute inset-0 hidden items-center justify-center bg-ink/70 font-vt text-base text-butter opacity-0 transition group-hover:opacity-100 sm:flex">
                       ↓ 0{idx + 1}
                     </span>
                   </button>

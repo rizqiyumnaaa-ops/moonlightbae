@@ -89,9 +89,9 @@ export const PhotoEditor: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="grid items-start gap-5 lg:grid-cols-12">
-        {/* Left Sidebar Tool Window */}
-        <div className="space-y-3 lg:col-span-5">
+      <div className="grid items-start gap-4 sm:gap-5 lg:grid-cols-12">
+        {/* Left Sidebar Tool Window (placed below live strip on mobile) */}
+        <div className="order-2 min-w-0 space-y-3 lg:order-1 lg:col-span-5">
           {/* Retro Software Tool Switcher */}
           <div
             className="grid grid-cols-3 gap-1.5 sm:grid-cols-6 lg:grid-cols-3"
@@ -108,7 +108,7 @@ export const PhotoEditor: React.FC = () => {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`retro-btn flex items-center justify-center gap-1.5 px-2 py-2 text-[11px] uppercase ${
+                  className={`retro-btn flex min-w-0 items-center justify-center gap-1 px-1.5 py-2 text-[10px] uppercase sm:gap-1.5 sm:px-2 sm:text-[11px] ${
                     active ? 'bg-digitalblue text-cloud' : 'bg-cloud text-ink'
                   }`}
                 >
@@ -123,7 +123,7 @@ export const PhotoEditor: React.FC = () => {
             title={activeMeta.windowTitle}
             titleBarColor={activeMeta.color}
             statusBarText={`TOOL: ${activeMeta.label.toUpperCase()}`}
-            bodyClassName="p-3.5 max-h-[580px] overflow-y-auto"
+            bodyClassName="p-3 sm:p-3.5 lg:max-h-[580px] lg:overflow-y-auto"
           >
             {activeTab === 'template' && <TemplateSelector />}
             {activeTab === 'filter' && <FilterSelector />}
@@ -134,15 +134,15 @@ export const PhotoEditor: React.FC = () => {
           </RetroWindow>
         </div>
 
-        {/* Right Primary Photo Strip Preview Area */}
-        <div className="lg:col-span-7">
-          <PhotoStripPreview />
+        {/* Right Primary Photo Strip Preview Area (shown first on mobile) */}
+        <div className="order-1 min-w-0 lg:order-2 lg:col-span-7">
+          <PhotoStripPreview maxHeightClass="max-h-[300px] sm:max-h-[460px] lg:max-h-[620px]" />
         </div>
       </div>
 
       {/* Bottom Image Software Toolbar & Status Bar */}
-      <div className="retro-window flex flex-wrap items-center justify-between gap-3 bg-babypink px-4 py-2.5 font-vt text-base text-ink">
-        <div className="flex flex-wrap items-center gap-3">
+      <div className="retro-window flex flex-wrap items-center justify-between gap-2.5 bg-babypink px-3 py-2.5 font-vt text-sm text-ink sm:gap-3 sm:px-4 sm:text-base">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-3">
           <span className="border border-ink bg-butter px-2 py-0.5 font-bold">
             TEMPLATE: {tpl.name.toUpperCase()}
           </span>
@@ -157,7 +157,7 @@ export const PhotoEditor: React.FC = () => {
         <button
           type="button"
           onClick={() => setStep(3)}
-          className="retro-btn retro-btn-primary px-4 py-1 text-xs uppercase"
+          className="retro-btn retro-btn-primary w-full px-4 py-1.5 text-center text-xs uppercase sm:w-auto sm:py-1"
         >
           Proceed to Export Dialog →
         </button>

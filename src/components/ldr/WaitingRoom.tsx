@@ -52,25 +52,26 @@ export const WaitingRoom: React.FC<WaitingRoomProps> = ({
 
   return (
     <RetroWindow
-      title={`LDR Photobooth Messenger // Room #${room.room_code}`}
+      title={`LDR Room #${room.room_code}`}
       icon={<Users className="h-3.5 w-3.5" />}
       titleBarColor="pink"
-      statusBarText={`ROLE: ${role.toUpperCase()} • SESSION: ${room.status.toUpperCase()}`}
+      statusBarText={`ROLE: ${role.toUpperCase()} • ${room.status.toUpperCase()}`}
       statusRightText={`SHOTS: ${completedSlots}/${room.shot_count}`}
-      bodyClassName="p-4 space-y-4"
+      bodyClassName="p-3 sm:p-4 space-y-3.5"
     >
       {/* Invitation Link Bar */}
-      <div className="border-2 border-ink bg-butter/60 p-3">
+      <div className="border-2 border-ink bg-butter/60 p-2.5 sm:p-3">
         <p className="mb-1.5 flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase text-ink">
-          <Link2 className="h-3.5 w-3.5" />
+          <Link2 className="h-3.5 w-3.5 shrink-0" />
           <span>INVITATION LINK (SEND TO GUEST):</span>
         </p>
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 items-center gap-2">
           <input
             type="text"
             readOnly
             value={invitationUrl}
-            className="retro-input w-full px-2.5 py-1.5 font-mono text-[11px]"
+            aria-label="LDR invitation link"
+            className="retro-input min-w-0 flex-1 px-2.5 py-1.5 font-mono text-[11px]"
           />
           <button
             type="button"
@@ -84,15 +85,15 @@ export const WaitingRoom: React.FC<WaitingRoomProps> = ({
       </div>
 
       {/* Two Participant Status Windows */}
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-2.5 sm:grid-cols-2">
         <ReadyStatus
-          label="HOST WINDOW"
+          label="HOST"
           name={room.host_name}
           ready={room.host_ready}
           connected={true}
         />
         <ReadyStatus
-          label="GUEST WINDOW"
+          label="GUEST"
           name={room.guest_name}
           ready={room.guest_ready}
           connected={peerConnected}
@@ -105,20 +106,20 @@ export const WaitingRoom: React.FC<WaitingRoomProps> = ({
       />
 
       {/* Action Buttons */}
-      <div className="flex flex-wrap items-center gap-2.5">
+      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
         {role === 'guest' && (
           <button
             type="button"
             disabled={!cameraGranted}
             onClick={() => onToggleReady(!myReady)}
-            className={`retro-btn flex-1 py-2.5 text-xs uppercase ${
+            className={`retro-btn w-full py-2.5 px-4 text-center text-xs uppercase sm:flex-1 ${
               myReady ? 'retro-btn-yellow' : 'retro-btn-primary'
             }`}
           >
             {!cameraGranted
               ? 'Enable Camera First'
               : myReady
-                ? 'Ready ✓ (Click to Pause)'
+                ? 'Ready ✓ (Tap to Pause)'
                 : 'Press Ready'}
           </button>
         )}
@@ -129,9 +130,9 @@ export const WaitingRoom: React.FC<WaitingRoomProps> = ({
               type="button"
               disabled={!canHostStart}
               onClick={onStartNextShot}
-              className="retro-btn retro-btn-primary inline-flex flex-1 items-center justify-center gap-2 px-4 py-2.5 text-xs uppercase"
+              className="retro-btn retro-btn-primary inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 text-center text-xs uppercase sm:flex-1"
             >
-              <Play className="h-4 w-4" />
+              <Play className="h-4 w-4 shrink-0" />
               <span>
                 {!room.guest_name
                   ? 'Waiting for Guest...'
@@ -143,26 +144,28 @@ export const WaitingRoom: React.FC<WaitingRoomProps> = ({
               </span>
             </button>
 
-            {completedSlots > 0 && (
-              <button
-                type="button"
-                onClick={onFinalizeStrip}
-                className="retro-btn retro-btn-blue px-4 py-2.5 text-xs uppercase"
-              >
-                Finish ({completedSlots}/{room.shot_count})
-              </button>
-            )}
+            <div className="flex flex-wrap gap-2">
+              {completedSlots > 0 && (
+                <button
+                  type="button"
+                  onClick={onFinalizeStrip}
+                  className="retro-btn retro-btn-blue flex-1 px-4 py-2.5 text-xs uppercase sm:flex-initial"
+                >
+                  Finish ({completedSlots}/{room.shot_count})
+                </button>
+              )}
 
-            {completedSlots > 0 && (
-              <button
-                type="button"
-                onClick={onRequestRetake}
-                className="retro-btn retro-btn-red inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs uppercase"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                <span>Retake All</span>
-              </button>
-            )}
+              {completedSlots > 0 && (
+                <button
+                  type="button"
+                  onClick={onRequestRetake}
+                  className="retro-btn retro-btn-red inline-flex flex-1 items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs uppercase sm:flex-initial"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>Retake All</span>
+                </button>
+              )}
+            </div>
           </>
         )}
       </div>

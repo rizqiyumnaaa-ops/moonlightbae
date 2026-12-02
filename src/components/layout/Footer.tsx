@@ -32,10 +32,10 @@ export const Footer: React.FC = () => {
   return (
     <footer id="contact" className="y2k-surface-pink border-t-2 border-ink bg-babypink text-ink">
       {/* Main Retro Browser Directory Footer */}
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-3 py-8 sm:px-6 sm:py-10">
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {/* Brand Summary */}
-          <div className="retro-window overflow-hidden">
+          <div className="retro-window min-w-0 overflow-hidden">
             <div className="y2k-title-pink border-b-2 border-ink px-3 py-1.5 font-mono text-[11px] font-bold uppercase">
               About Moonlightbae
             </div>
@@ -59,7 +59,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Creator Profile (from portoyumna.kazajawarajamur.id) */}
-          <div className="retro-window overflow-hidden">
+          <div className="retro-window min-w-0 overflow-hidden">
             <div className="y2k-title-lavender flex items-center gap-1.5 border-b-2 border-ink px-3 py-1.5 font-mono text-[11px] font-bold uppercase">
               <User className="h-3.5 w-3.5" />
               <span>Creator Profile</span>
@@ -116,7 +116,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Directory & Navigation */}
-          <div className="retro-window overflow-hidden">
+          <div className="retro-window min-w-0 overflow-hidden">
             <div className="y2k-title-blue border-b-2 border-ink px-3 py-1.5 font-mono text-[11px] font-bold uppercase">
               Navigation
             </div>
@@ -153,7 +153,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Privacy & Contact */}
-          <div className="retro-window overflow-hidden">
+          <div className="retro-window min-w-0 overflow-hidden">
             <div className="y2k-title-yellow flex items-center gap-1.5 border-b-2 border-ink px-3 py-1.5 font-mono text-[11px] font-bold uppercase">
               <ShieldCheck className="h-3.5 w-3.5" />
               <span>Privacy &amp; Contact</span>
@@ -164,7 +164,7 @@ export const Footer: React.FC = () => {
                 HTML5 Canvas. Photos are only uploaded to room-scoped Supabase Storage
                 when you join an LDR room.
               </p>
-              <p className="mt-2.5 font-mono text-[11px] font-bold text-digitalblue">
+              <p className="mt-2.5 break-all font-mono text-[11px] font-bold text-digitalblue">
                 EMAIL: rizqiyumnaaa@gmail.com
               </p>
             </div>

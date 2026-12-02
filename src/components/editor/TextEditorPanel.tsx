@@ -115,18 +115,18 @@ export const TextEditorPanel: React.FC = () => {
           <span>Custom Text Overlay</span>
         </h4>
 
-        <form onSubmit={handleAddText} className="flex gap-2">
+        <form onSubmit={handleAddText} className="flex min-w-0 gap-2">
           <input
             type="text"
             maxLength={32}
             value={newText}
             onChange={(e) => setNewText(e.target.value)}
             placeholder="e.g. XOXO, BESTIES 2004..."
-            className="retro-input flex-1 px-3 py-1.5 font-mono text-xs"
+            className="retro-input min-w-0 flex-1 px-2.5 py-1.5 font-mono text-xs sm:px-3"
           />
           <button
             type="submit"
-            className="retro-btn retro-btn-primary inline-flex items-center gap-1 px-3.5 py-1.5 text-xs uppercase"
+            className="retro-btn retro-btn-primary inline-flex shrink-0 items-center gap-1 px-3 py-1.5 text-xs uppercase sm:px-3.5"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Add</span>
@@ -145,7 +145,7 @@ export const TextEditorPanel: React.FC = () => {
                 onChange={(e) =>
                   updateTextLayer(layer.id, { text: e.target.value })
                 }
-                className="retro-input min-w-[120px] flex-1 px-2.5 py-1 font-mono text-xs font-bold"
+                className="retro-input min-w-0 flex-1 px-2.5 py-1 font-mono text-xs font-bold"
               />
               <select
                 value={layer.fontFamily}
@@ -212,7 +212,7 @@ export const TextEditorPanel: React.FC = () => {
               </span>
             </div>
 
-            <div className="grid grid-cols-3 gap-2 font-mono text-[10px] font-bold text-ink">
+            <div className="grid grid-cols-1 gap-2 font-mono text-[10px] font-bold text-ink sm:grid-cols-3">
               <label>
                 X: {Math.round(layer.x * 100)}%
                 <input

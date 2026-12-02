@@ -44,8 +44,8 @@ export const SideBuddyEditor: React.FC = () => {
         className="hidden"
       />
 
-      <div className="flex items-center justify-between border-2 border-ink bg-babypink p-3">
-        <div>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-2 border-ink bg-babypink p-3">
+        <div className="min-w-0">
           <h4 className="font-pixelify text-sm font-bold text-ink">
             Side Buddy Mascot
           </h4>
@@ -56,7 +56,7 @@ export const SideBuddyEditor: React.FC = () => {
         <button
           type="button"
           onClick={() => updateSideBuddy({ enabled: !sideBuddy.enabled })}
-          className={`retro-btn px-3 py-1 text-[11px] uppercase ${
+          className={`retro-btn shrink-0 px-3 py-1 text-[11px] uppercase ${
             sideBuddy.enabled ? 'bg-aquapixel' : 'bg-cloud'
           }`}
         >
@@ -64,7 +64,7 @@ export const SideBuddyEditor: React.FC = () => {
         </button>
       </div>
 
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {SIDE_BUDDIES.map((buddy) => {
           const active = sideBuddy.enabled && sideBuddy.buddyId === buddy.id;
           return (
@@ -138,7 +138,7 @@ export const SideBuddyEditor: React.FC = () => {
             ))}
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 font-mono text-[10px] font-bold text-ink">
+          <div className="grid grid-cols-1 gap-2.5 font-mono text-[10px] font-bold text-ink sm:grid-cols-2">
             <label>
               VERTICAL: {Math.round(sideBuddy.offsetY * 100)}%
               <input

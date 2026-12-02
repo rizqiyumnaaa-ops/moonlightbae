@@ -18,7 +18,7 @@ export const StickerPanel: React.FC = () => {
           <span className="font-vt text-sm text-ink">CLICK TO STAMP</span>
         </div>
 
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
           {STICKERS.map((stk) => (
             <button
               key={stk.id}
@@ -70,7 +70,7 @@ export const StickerPanel: React.FC = () => {
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
                   </div>
-                  <div className="mt-2 grid grid-cols-3 gap-2 font-mono text-[10px] font-bold text-ink">
+                  <div className="mt-2 grid grid-cols-1 gap-2 font-mono text-[10px] font-bold text-ink sm:grid-cols-3">
                     <label>
                       X: {Math.round(item.x * 100)}%
                       <input

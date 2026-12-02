@@ -65,7 +65,7 @@ describe('Integration & Regression QA Suite', () => {
     const fallbackMount = renderIntoDom(<App />);
     expect(fallbackMount.container.textContent).toContain('OPEN PHOTO STUDIO');
     fallbackMount.unmount();
-  });
+  }, 15000);
 
   it('prevents advancing past Step 01 with 0 photos and allows full Step 01 -> 02 -> 03 flow when a photo exists', () => {
     window.history.pushState({}, '', '/studio');

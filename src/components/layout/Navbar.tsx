@@ -89,26 +89,26 @@ export const Navbar: React.FC = () => {
       </div>
 
       {/* Main Retro Browser Navigation Bar */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:gap-3 sm:px-6 sm:py-2.5">
         {/* Left Logo */}
         <Link
           to="/"
           onClick={() => playClickSound(soundEnabled)}
-          className="flex shrink-0 items-center gap-2.5"
+          className="flex min-w-0 items-center gap-2 sm:gap-2.5"
         >
-          <div className="flex h-10 w-11 items-center justify-center border-2 border-ink bg-cotton shadow-hard-sm">
-            <RetroCamIllustration className="h-8 w-9" />
+          <div className="flex h-9 w-10 shrink-0 items-center justify-center border-2 border-ink bg-cotton shadow-hard-sm sm:h-10 sm:w-11">
+            <RetroCamIllustration className="h-7 w-8 sm:h-8 sm:w-9" />
           </div>
-          <div>
-            <div className="flex items-center gap-1.5">
-              <span className="font-pixelify text-lg font-bold leading-none text-ink sm:text-xl">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1 sm:gap-1.5">
+              <span className="truncate font-pixelify text-base font-bold leading-none text-ink sm:text-xl">
                 MOONLIGHTBAE
               </span>
-              <span className="border border-ink bg-butter px-1 font-vt text-xs font-bold leading-tight text-ink">
+              <span className="shrink-0 border border-ink bg-butter px-1 font-vt text-[11px] font-bold leading-tight text-ink sm:text-xs">
                 2004
               </span>
             </div>
-            <p className="font-vt text-xs leading-none text-digitalblue">
+            <p className="truncate font-vt text-[11px] leading-none text-digitalblue sm:text-xs">
               RETRO Y2K PHOTOBOOTH
             </p>
           </div>
@@ -160,7 +160,7 @@ export const Navbar: React.FC = () => {
         </nav>
 
         {/* Right Controls: Decorative Functional Search + Mute + CTA */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <form
             onSubmit={handleSearchSubmit}
             className="hidden items-center border-2 border-ink bg-babypink px-2 py-1 xl:flex"

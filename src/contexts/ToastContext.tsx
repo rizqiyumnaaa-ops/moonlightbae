@@ -33,7 +33,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       {children}
       <div
         aria-live="polite"
-        className="pointer-events-none fixed bottom-12 right-4 z-50 flex w-full max-w-sm flex-col gap-2.5 px-4 sm:px-0"
+        className="pointer-events-none fixed bottom-12 left-3 right-3 z-50 mx-auto flex max-w-sm flex-col gap-2.5 sm:left-auto sm:right-4 sm:mx-0 sm:w-full"
       >
         <AnimatePresence>
           {toasts.map((toast) => (
