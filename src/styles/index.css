@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --y2k-cotton: #f5c6d6;
+    --y2k-baby-pink: #f9dde5;
+    --y2k-cloud: #fff8f5;
+    --y2k-sky-blue: #91c9e8;
+    --y2k-digital-blue: #477fc1;
+    --y2k-lavender: #bda7dc;
+    --y2k-aqua: #79c9c8;
+    --y2k-cherry: #d94b52;
+    --y2k-butter: #f3d477;
+    --y2k-ink: #25232b;
+
+    --y2k-border: 2px solid #25232b;
+    --y2k-border-thin: 1px solid #25232b;
+    --y2k-shadow: 4px 4px 0px #25232b;
+    --y2k-shadow-sm: 2px 2px 0px #25232b;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--y2k-cloud);
+    color: var(--y2k-ink);
+    font-family: 'Inter', Arial, system-ui, sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+}
+
+/* Windows 2000 / Y2K Retro Scrollbars */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f9dde5;
+  border-left: 1px solid #25232b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #91c9e8;
+  border: 2px solid #25232b;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f5c6d6;
+}

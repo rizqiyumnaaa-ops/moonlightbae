@@ -1,0 +1,235 @@
+/* =========================================================
+   Y2K WEBCORE & WINDOWS 2000/XP INTERFACE DESIGN SYSTEM
+   ========================================================= */
+
+.retro-window {
+  background-color: var(--y2k-cloud);
+  border: 2px solid var(--y2k-ink);
+  border-radius: 4px;
+  box-shadow: 4px 4px 0px var(--y2k-ink);
+}
+
+.retro-window-sm {
+  background-color: var(--y2k-cloud);
+  border: 2px solid var(--y2k-ink);
+  border-radius: 4px;
+  box-shadow: 2px 2px 0px var(--y2k-ink);
+}
+
+/* Title bar color classes backed by CSS variables for instant HMR & crisp contrast */
+.y2k-title-pink {
+  background-color: var(--y2k-cotton);
+  color: var(--y2k-ink);
+}
+
+.y2k-title-blue {
+  background-color: var(--y2k-sky-blue);
+  color: var(--y2k-ink);
+}
+
+.y2k-title-digital {
+  background-color: var(--y2k-digital-blue);
+  color: var(--y2k-cloud);
+}
+
+.y2k-title-lavender {
+  background-color: var(--y2k-lavender);
+  color: var(--y2k-ink);
+}
+
+.y2k-title-aqua {
+  background-color: var(--y2k-aqua);
+  color: var(--y2k-ink);
+}
+
+.y2k-title-yellow {
+  background-color: var(--y2k-butter);
+  color: var(--y2k-ink);
+}
+
+.y2k-title-red {
+  background-color: var(--y2k-cherry);
+  color: var(--y2k-cloud);
+}
+
+.y2k-surface-pink {
+  background-color: var(--y2k-baby-pink);
+}
+
+.y2k-surface-skyblue {
+  background-color: var(--y2k-sky-blue);
+}
+
+.y2k-strip-card {
+  background-color: var(--y2k-cloud);
+  border: 2px solid var(--y2k-ink);
+  box-shadow: 4px 4px 0px var(--y2k-ink);
+  color: var(--y2k-ink);
+}
+
+.y2k-strip-badge {
+  background-color: var(--y2k-cotton);
+  border: 2px solid var(--y2k-ink);
+  color: var(--y2k-ink);
+}
+
+.y2k-slot-cotton {
+  background-color: var(--y2k-cotton);
+  border: 2px solid var(--y2k-ink);
+  color: var(--y2k-ink);
+}
+
+.y2k-slot-sky {
+  background-color: var(--y2k-sky-blue);
+  border: 2px solid var(--y2k-ink);
+  color: var(--y2k-ink);
+}
+
+.y2k-slot-butter {
+  background-color: var(--y2k-butter);
+  border: 2px solid var(--y2k-ink);
+  color: var(--y2k-ink);
+}
+
+.y2k-slot-lavender {
+  background-color: var(--y2k-lavender);
+  border: 2px solid var(--y2k-ink);
+  color: var(--y2k-ink);
+}
+
+.retro-card-pink {
+  background-color: var(--y2k-baby-pink);
+  border: 2px solid var(--y2k-ink);
+  border-radius: 4px;
+  box-shadow: 4px 4px 0px var(--y2k-ink);
+}
+
+.retro-btn {
+  border: 2px solid var(--y2k-ink);
+  border-radius: 3px;
+  box-shadow: 3px 3px 0px var(--y2k-ink);
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+  cursor: pointer;
+}
+
+.retro-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--y2k-ink);
+}
+
+.retro-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--y2k-ink);
+}
+
+.retro-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.retro-btn-primary {
+  background-color: var(--y2k-cotton);
+  color: var(--y2k-ink);
+}
+
+.retro-btn-primary:hover:not(:disabled) {
+  background-color: var(--y2k-baby-pink);
+}
+
+.retro-btn-blue {
+  background-color: var(--y2k-sky-blue);
+  color: var(--y2k-ink);
+}
+
+.retro-btn-blue:hover:not(:disabled) {
+  background-color: var(--y2k-aqua);
+}
+
+.retro-btn-lavender {
+  background-color: var(--y2k-lavender);
+  color: var(--y2k-ink);
+}
+
+.retro-btn-yellow {
+  background-color: var(--y2k-butter);
+  color: var(--y2k-ink);
+}
+
+.retro-btn-red {
+  background-color: var(--y2k-cherry);
+  color: var(--y2k-cloud);
+}
+
+.retro-btn-white {
+  background-color: var(--y2k-cloud);
+  color: var(--y2k-ink);
+}
+
+.retro-input {
+  background-color: var(--y2k-cloud);
+  border: 2px solid var(--y2k-ink);
+  border-radius: 2px;
+  box-shadow: inset 2px 2px 0px rgba(37, 35, 43, 0.12);
+  color: var(--y2k-ink);
+}
+
+.retro-input:focus {
+  outline: none;
+  background-color: #ffffff;
+  box-shadow: inset 2px 2px 0px rgba(71, 127, 193, 0.25);
+}
+
+/* Classic Windows 2000 Desktop & Scrapbook Patterns */
+.y2k-bg-grid {
+  background-color: #fff8f5;
+  background-image:
+    linear-gradient(to right, rgba(71, 127, 193, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(71, 127, 193, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.y2k-bg-pink-dots {
+  background-color: #f9dde5;
+  background-image: radial-gradient(rgba(37, 35, 43, 0.16) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+
+.y2k-bg-checker {
+  background-color: #fff8f5;
+  background-image:
+    linear-gradient(45deg, rgba(189, 167, 220, 0.22) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(189, 167, 220, 0.22) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(189, 167, 220, 0.22) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(189, 167, 220, 0.22) 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+}
+
+.y2k-bg-album-contrast {
+  background-color: #25232b;
+  background-image:
+    linear-gradient(45deg, #2e2b36 25%, transparent 25%),
+    linear-gradient(-45deg, #2e2b36 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #2e2b36 75%),
+    linear-gradient(-45deg, transparent 75%, #2e2b36 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+/* Retro Progress Striped Fill */
+.y2k-progress-blocks {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #477fc1 0px,
+    #477fc1 10px,
+    #91c9e8 10px,
+    #91c9e8 14px
+  );
+}
+
+/* Custom Pixel Cursor hint on special desktop elements */
+.retro-pixel-pointer {
+  cursor: pointer;
+}
